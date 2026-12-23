@@ -272,6 +272,7 @@ final class FilmStripNSView: NSView {
         // (each one can be grabbed to trim the cuts on either side — see Trim.swift)
         spliceMarks.removeAll(keepingCapacity: true)
         pictureSpan = fx...(fx + filmW)
+        var trimmedY: CGFloat?   // the splice being dragged; its labels go on top of everything, at the end
         if ed.mode == .reel {
             var acc = 0.0
             let active = ed.trimDrag?.index
@@ -286,7 +287,7 @@ final class FilmStripNSView: NSView {
                 ctx.setStrokeColor(.hex(0xE6F0FF, 0.35)); ctx.setLineWidth(1); ctx.stroke(tape.insetBy(dx: 0.5, dy: 0.5))
                 ctx.setFillColor(i == active ? .hex(0xE3A548) : .hex(0x9FE0FF))
                 ctx.fill(CGRect(x: fx, y: y - (i == active ? 1.25 : 0.75), width: filmW, height: i == active ? 2.5 : 1.5))
-                if i == active, let t = ed.trimDrag { drawTrimLabels(ctx, t, y: y, dir: dir, x: fx + filmW + 6) }
+                if i == active { trimmedY = y }
             }
         }
 
@@ -379,6 +380,10 @@ final class FilmStripNSView: NSView {
         } else {
             let arrow = (dir > 0 ? "▼" : "▲") as NSString
             arrow.draw(at: CGPoint(x: W - 18, y: 6), withAttributes: rulerAttrs)
+            // over the sound reel, which starts just right of the picture; kept whole at the top and bottom
+            if let y = trimmedY, let t = ed.trimDrag {
+                drawTrimLabels(ctx, t, y: min(max(y, 24), H - 24), dir: dir, x: fx + filmW + 6)
+            }
         }
     }
 
