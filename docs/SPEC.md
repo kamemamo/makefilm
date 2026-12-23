@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 |---|---|
-| 対象バージョン | 0.9.0（`mac/Info.plist` の `CFBundleShortVersionString`） |
-| 最終更新 | 2026-11-20 |
+| 対象バージョン | 0.9.1（`mac/Info.plist` の `CFBundleShortVersionString`） |
+| 最終更新 | 2026-12-23 |
 | 対象 | Mac アプリ（`mac/`）。Web 試作（`index.html`）は参考扱い |
 
 ---
